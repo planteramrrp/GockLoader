@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/build/x86_64/cmake_install.cmake",
+		"/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/build/x86_64/lib/cmake_install.cmake",
+		"/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/build/x86_64/ossfuzz/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

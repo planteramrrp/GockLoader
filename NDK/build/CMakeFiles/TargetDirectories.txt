@@ -1,0 +1,3 @@
+/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles/mod.dir
+/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles/edit_cache.dir
+/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles/rebuild_cache.dir

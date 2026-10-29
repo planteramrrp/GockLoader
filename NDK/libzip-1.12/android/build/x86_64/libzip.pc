@@ -1,0 +1,14 @@
+prefix=/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/../../install/x86_64
+exec_prefix=${prefix}
+bindir=${prefix}/bin
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+zipcmp=${bindir}/zipcmp
+
+Name: libzip
+Description: library for handling zip archives
+Version: 1.12
+Libs:  -L${libdir} -lzip
+Libs.private:  -lz
+Cflags: -I${includedir}

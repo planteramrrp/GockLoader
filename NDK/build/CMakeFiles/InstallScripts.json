@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/plantera/Code/opentl/terraria/NDK/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
