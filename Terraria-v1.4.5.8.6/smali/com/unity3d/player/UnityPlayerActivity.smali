@@ -177,6 +177,8 @@
 
     invoke-super/range {p0 .. p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+	invoke-static {p0}, Lcom/mod/modmenu;->loadMenu(Landroid/app/Activity;)V
+
     return-void
 .end method
 

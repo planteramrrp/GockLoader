@@ -6180,12 +6180,14 @@
 	const-string v1, "uwu mrrp mraowww nyaaaa!!~~~~"
 	invoke-virtual {v0, v1}, Ljava/io/PrintStream;->println(Ljava/lang/String;)V
 	
+	# new-instance v0, Landroid/content/Intent;
+	# const-class v1, Lcom/mod/modservice;
+	# invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+	# invoke-virtual {p1, v0}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
 
-    invoke-static {p1}, Lcom/pairip/VMRunner;->setContext(Landroid/content/Context;)V
-
-    invoke-static {p1}, Lcom/pairip/SignatureCheck;->verifyIntegrity(Landroid/content/Context;)V
-
-    invoke-static {p1}, Lcom/pairip/licensecheck/LicenseClient;->checkLicense(Landroid/content/Context;)V
+    # invoke-static {p1}, Lcom/pairip/VMRunner;->setContext(Landroid/content/Context;)V
+    # invoke-static {p1}, Lcom/pairip/SignatureCheck;->verifyIntegrity(Landroid/content/Context;)V
+    # invoke-static {p1}, Lcom/pairip/licensecheck/LicenseClient;->checkLicense(Landroid/content/Context;)V
 
     invoke-super {p0, p1}, Lcom/pairip/application/Application;->attachBaseContext(Landroid/content/Context;)V
 

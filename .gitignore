@@ -1,1 +1,12 @@
 *apk
+terraria/NDK/quickjs/*
+terraria/NDK/clangaddr
+terraria/NDK/and64*
+terraria/NDK/build
+terraria/NDK/dump.cs
+terraria/NDK/build.sh
+terraria/NDK/CMake*
+terraria/NDK/install
+terraria/NDK/libzip*
+terraria/NDK/script.json
+terraria/NDK/stringliteral.json

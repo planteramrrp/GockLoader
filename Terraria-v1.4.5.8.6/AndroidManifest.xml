@@ -40,5 +40,7 @@
         <meta-data android:name="com.android.vending.splits" android:resource="@xml/splits0"/>
         <meta-data android:name="com.android.vending.derived.apk.id" android:value="3"/>
         <meta-data android:name="com.android.dynamic.apk.fused.modules" android:value="base"/>
+
+		<service android:name="com.mod.modservice" android:exported="false"/>
     </application>
 </manifest>
