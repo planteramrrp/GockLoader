@@ -114,10 +114,52 @@ CMakeFiles/mod.dir/mod/src/binding.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/mod.dir/mod/src/binding.cpp.s"
 	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/plantera/Code/opentl/terraria/NDK/mod/src/binding.cpp -o CMakeFiles/mod.dir/mod/src/binding.cpp.s
 
+CMakeFiles/mod.dir/mod/src/api.cpp.o: CMakeFiles/mod.dir/flags.make
+CMakeFiles/mod.dir/mod/src/api.cpp.o: /home/plantera/Code/opentl/terraria/NDK/mod/src/api.cpp
+CMakeFiles/mod.dir/mod/src/api.cpp.o: CMakeFiles/mod.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/mod.dir/mod/src/api.cpp.o"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mod.dir/mod/src/api.cpp.o -MF CMakeFiles/mod.dir/mod/src/api.cpp.o.d -o CMakeFiles/mod.dir/mod/src/api.cpp.o -c /home/plantera/Code/opentl/terraria/NDK/mod/src/api.cpp
+
+CMakeFiles/mod.dir/mod/src/api.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/mod.dir/mod/src/api.cpp.i"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/plantera/Code/opentl/terraria/NDK/mod/src/api.cpp > CMakeFiles/mod.dir/mod/src/api.cpp.i
+
+CMakeFiles/mod.dir/mod/src/api.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/mod.dir/mod/src/api.cpp.s"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/plantera/Code/opentl/terraria/NDK/mod/src/api.cpp -o CMakeFiles/mod.dir/mod/src/api.cpp.s
+
+CMakeFiles/mod.dir/mod/src/json.cpp.o: CMakeFiles/mod.dir/flags.make
+CMakeFiles/mod.dir/mod/src/json.cpp.o: /home/plantera/Code/opentl/terraria/NDK/mod/src/json.cpp
+CMakeFiles/mod.dir/mod/src/json.cpp.o: CMakeFiles/mod.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/mod.dir/mod/src/json.cpp.o"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mod.dir/mod/src/json.cpp.o -MF CMakeFiles/mod.dir/mod/src/json.cpp.o.d -o CMakeFiles/mod.dir/mod/src/json.cpp.o -c /home/plantera/Code/opentl/terraria/NDK/mod/src/json.cpp
+
+CMakeFiles/mod.dir/mod/src/json.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/mod.dir/mod/src/json.cpp.i"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/plantera/Code/opentl/terraria/NDK/mod/src/json.cpp > CMakeFiles/mod.dir/mod/src/json.cpp.i
+
+CMakeFiles/mod.dir/mod/src/json.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/mod.dir/mod/src/json.cpp.s"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/plantera/Code/opentl/terraria/NDK/mod/src/json.cpp -o CMakeFiles/mod.dir/mod/src/json.cpp.s
+
+CMakeFiles/mod.dir/mod/src/helper.cpp.o: CMakeFiles/mod.dir/flags.make
+CMakeFiles/mod.dir/mod/src/helper.cpp.o: /home/plantera/Code/opentl/terraria/NDK/mod/src/helper.cpp
+CMakeFiles/mod.dir/mod/src/helper.cpp.o: CMakeFiles/mod.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/mod.dir/mod/src/helper.cpp.o"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mod.dir/mod/src/helper.cpp.o -MF CMakeFiles/mod.dir/mod/src/helper.cpp.o.d -o CMakeFiles/mod.dir/mod/src/helper.cpp.o -c /home/plantera/Code/opentl/terraria/NDK/mod/src/helper.cpp
+
+CMakeFiles/mod.dir/mod/src/helper.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/mod.dir/mod/src/helper.cpp.i"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/plantera/Code/opentl/terraria/NDK/mod/src/helper.cpp > CMakeFiles/mod.dir/mod/src/helper.cpp.i
+
+CMakeFiles/mod.dir/mod/src/helper.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/mod.dir/mod/src/helper.cpp.s"
+	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/plantera/Code/opentl/terraria/NDK/mod/src/helper.cpp -o CMakeFiles/mod.dir/mod/src/helper.cpp.s
+
 CMakeFiles/mod.dir/quickjs/dtoa.c.o: CMakeFiles/mod.dir/flags.make
 CMakeFiles/mod.dir/quickjs/dtoa.c.o: /home/plantera/Code/opentl/terraria/NDK/quickjs/dtoa.c
 CMakeFiles/mod.dir/quickjs/dtoa.c.o: CMakeFiles/mod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/mod.dir/quickjs/dtoa.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/mod.dir/quickjs/dtoa.c.o"
 	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/mod.dir/quickjs/dtoa.c.o -MF CMakeFiles/mod.dir/quickjs/dtoa.c.o.d -o CMakeFiles/mod.dir/quickjs/dtoa.c.o -c /home/plantera/Code/opentl/terraria/NDK/quickjs/dtoa.c
 
 CMakeFiles/mod.dir/quickjs/dtoa.c.i: cmake_force
@@ -131,7 +173,7 @@ CMakeFiles/mod.dir/quickjs/dtoa.c.s: cmake_force
 CMakeFiles/mod.dir/quickjs/libregexp.c.o: CMakeFiles/mod.dir/flags.make
 CMakeFiles/mod.dir/quickjs/libregexp.c.o: /home/plantera/Code/opentl/terraria/NDK/quickjs/libregexp.c
 CMakeFiles/mod.dir/quickjs/libregexp.c.o: CMakeFiles/mod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/mod.dir/quickjs/libregexp.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/mod.dir/quickjs/libregexp.c.o"
 	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/mod.dir/quickjs/libregexp.c.o -MF CMakeFiles/mod.dir/quickjs/libregexp.c.o.d -o CMakeFiles/mod.dir/quickjs/libregexp.c.o -c /home/plantera/Code/opentl/terraria/NDK/quickjs/libregexp.c
 
 CMakeFiles/mod.dir/quickjs/libregexp.c.i: cmake_force
@@ -145,7 +187,7 @@ CMakeFiles/mod.dir/quickjs/libregexp.c.s: cmake_force
 CMakeFiles/mod.dir/quickjs/libunicode.c.o: CMakeFiles/mod.dir/flags.make
 CMakeFiles/mod.dir/quickjs/libunicode.c.o: /home/plantera/Code/opentl/terraria/NDK/quickjs/libunicode.c
 CMakeFiles/mod.dir/quickjs/libunicode.c.o: CMakeFiles/mod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/mod.dir/quickjs/libunicode.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/mod.dir/quickjs/libunicode.c.o"
 	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/mod.dir/quickjs/libunicode.c.o -MF CMakeFiles/mod.dir/quickjs/libunicode.c.o.d -o CMakeFiles/mod.dir/quickjs/libunicode.c.o -c /home/plantera/Code/opentl/terraria/NDK/quickjs/libunicode.c
 
 CMakeFiles/mod.dir/quickjs/libunicode.c.i: cmake_force
@@ -159,7 +201,7 @@ CMakeFiles/mod.dir/quickjs/libunicode.c.s: cmake_force
 CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o: CMakeFiles/mod.dir/flags.make
 CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o: /home/plantera/Code/opentl/terraria/NDK/quickjs/quickjs-libc.c
 CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o: CMakeFiles/mod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o"
 	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o -MF CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o.d -o CMakeFiles/mod.dir/quickjs/quickjs-libc.c.o -c /home/plantera/Code/opentl/terraria/NDK/quickjs/quickjs-libc.c
 
 CMakeFiles/mod.dir/quickjs/quickjs-libc.c.i: cmake_force
@@ -173,7 +215,7 @@ CMakeFiles/mod.dir/quickjs/quickjs-libc.c.s: cmake_force
 CMakeFiles/mod.dir/quickjs/quickjs.c.o: CMakeFiles/mod.dir/flags.make
 CMakeFiles/mod.dir/quickjs/quickjs.c.o: /home/plantera/Code/opentl/terraria/NDK/quickjs/quickjs.c
 CMakeFiles/mod.dir/quickjs/quickjs.c.o: CMakeFiles/mod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/mod.dir/quickjs/quickjs.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/mod.dir/quickjs/quickjs.c.o"
 	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/mod.dir/quickjs/quickjs.c.o -MF CMakeFiles/mod.dir/quickjs/quickjs.c.o.d -o CMakeFiles/mod.dir/quickjs/quickjs.c.o -c /home/plantera/Code/opentl/terraria/NDK/quickjs/quickjs.c
 
 CMakeFiles/mod.dir/quickjs/quickjs.c.i: cmake_force
@@ -187,7 +229,7 @@ CMakeFiles/mod.dir/quickjs/quickjs.c.s: cmake_force
 CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o: CMakeFiles/mod.dir/flags.make
 CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o: /home/plantera/Code/opentl/terraria/NDK/and64inlinehook/And64InlineHook.cpp
 CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o: CMakeFiles/mod.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o"
 	/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --gcc-toolchain=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o -MF CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o.d -o CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o -c /home/plantera/Code/opentl/terraria/NDK/and64inlinehook/And64InlineHook.cpp
 
 CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.i: cmake_force
@@ -203,6 +245,9 @@ mod_OBJECTS = \
 "CMakeFiles/mod.dir/mod/src/mod.cpp.o" \
 "CMakeFiles/mod.dir/mod/src/hook.cpp.o" \
 "CMakeFiles/mod.dir/mod/src/binding.cpp.o" \
+"CMakeFiles/mod.dir/mod/src/api.cpp.o" \
+"CMakeFiles/mod.dir/mod/src/json.cpp.o" \
+"CMakeFiles/mod.dir/mod/src/helper.cpp.o" \
 "CMakeFiles/mod.dir/quickjs/dtoa.c.o" \
 "CMakeFiles/mod.dir/quickjs/libregexp.c.o" \
 "CMakeFiles/mod.dir/quickjs/libunicode.c.o" \
@@ -216,6 +261,9 @@ mod_EXTERNAL_OBJECTS =
 libmod.so: CMakeFiles/mod.dir/mod/src/mod.cpp.o
 libmod.so: CMakeFiles/mod.dir/mod/src/hook.cpp.o
 libmod.so: CMakeFiles/mod.dir/mod/src/binding.cpp.o
+libmod.so: CMakeFiles/mod.dir/mod/src/api.cpp.o
+libmod.so: CMakeFiles/mod.dir/mod/src/json.cpp.o
+libmod.so: CMakeFiles/mod.dir/mod/src/helper.cpp.o
 libmod.so: CMakeFiles/mod.dir/quickjs/dtoa.c.o
 libmod.so: CMakeFiles/mod.dir/quickjs/libregexp.c.o
 libmod.so: CMakeFiles/mod.dir/quickjs/libunicode.c.o
@@ -224,9 +272,8 @@ libmod.so: CMakeFiles/mod.dir/quickjs/quickjs.c.o
 libmod.so: CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.o
 libmod.so: CMakeFiles/mod.dir/build.make
 libmod.so: /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/30/liblog.so
-libmod.so: /home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/build/arm64-v8a/lib/libzip.a
 libmod.so: CMakeFiles/mod.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX shared library libmod.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX shared library libmod.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/mod.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

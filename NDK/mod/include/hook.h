@@ -69,8 +69,8 @@ namespace Il2Cpp{
 	struct Type {
 		void* dummy;
 		unsigned int attrs    	: 16; 
-	    TypeEnum type   		: 8;
-	    unsigned int num_mods 	: 5;  
+	    TypeEnum type   		: 7;
+	    unsigned int num_mods 	: 4;  
 	    unsigned int byref    	: 1;
 	    unsigned int pinned   	: 1;  
 		unsigned int valuetype 	: 1;
@@ -243,6 +243,7 @@ namespace Il2Cpp{
 	typedef void                (*thread_detach_t)              	(Thread* thread);
 	typedef const Assembly**    (*domain_get_assemblies_t)      	(const Domain*, size_t* size);
 	typedef Class*              (*class_from_name_t)            	(const Image* image, const char* namespaze, const char* name);
+	typedef Class*              (*class_from_type_t)            	(const Type* type);
 	typedef MethodInfo*         (*class_get_methods_t)          	(Class* klass, void** iter);
 	typedef MethodInfo*         (*class_get_method_from_name_t) 	(Class* klass, const char* name, int argsCount);
 	typedef Object*             (*runtime_invoke_t)             	(const MethodInfo* method, void* obj, void** params, Exception** exc);
@@ -270,13 +271,21 @@ namespace Il2Cpp{
 	typedef void*				(*class_get_static_field_data_t)	(const Class* klass);
 	typedef size_t				(*field_get_offset_t)				(FieldInfo* field);
 	typedef	Class*				(*object_get_class_t)				(Object* obj);
+	typedef	Class*				(*method_get_class_t)				(const MethodInfo* method);
 	typedef const char*			(*class_get_name_t)					(Class* klass);
 	typedef const char*			(*class_get_namespace_t)			(Class* klass);
 	typedef const MethodInfo*	(*object_get_virtual_method_t)		(Object* obj, const MethodInfo* method);
 	typedef const MethodInfo*	(*property_get_get_method_t)		(PropertyInfo* prop);
 	typedef const PropertyInfo* (*class_get_property_from_name_t)	(Class* klass, const char* name);
 	typedef bool				(*class_is_valuetype_t)				(const Class* klass);
+	typedef bool				(*method_is_instance_t)				(const MethodInfo* method);
+	typedef bool				(*class_is_enum_t)					(const Class* klass);
+	typedef const Type*			(*class_enum_basetype_t)			(const Class* klass);
+	typedef void				(*format_exception_t)				(const Exception* ex, char* msg, int msg_size);
+	typedef bool 				(*type_is_byref_t)					(const Type* type);
+	typedef int32_t 			(*class_value_size_t)				(Class* klass, uint32_t* align);
 
+	extern format_exception_t format_exception;
 	extern object_get_virtual_method_t object_get_virtual_method;
 	extern object_new_t object_new;
 	extern class_get_type_t class_get_type;
@@ -291,23 +300,36 @@ namespace Il2Cpp{
 	extern class_get_field_from_name_t class_get_field_from_name;
 	extern field_get_value_object_t field_get_value_object;
 	extern field_get_value_t field_get_value;
+	extern field_set_value_t field_set_value;
 	extern field_get_type_t field_get_type;
 	extern field_static_set_value_t field_static_set_value;
 	extern runtime_class_init_t runtime_class_init;
 	extern class_get_static_field_data_t class_get_static_field_data;
 	extern field_get_offset_t field_get_offset;
 	extern object_get_class_t object_get_class;
+	extern method_get_class_t method_get_class;
 	extern class_get_name_t class_get_name;
 	extern class_get_namespace_t class_get_namespace;
 	extern property_get_get_method_t property_get_get_method;
 	extern class_get_property_from_name_t class_get_property_from_name;
 	extern class_is_valuetype_t class_is_valuetype;
+	extern method_is_instance_t	method_is_instance;
+	extern class_from_type_t class_from_type;
+	extern class_is_enum_t class_is_enum;
+	extern class_enum_basetype_t class_enum_basetype;
+	extern type_is_byref_t type_is_byref;
+	extern class_value_size_t class_value_size;
+	
 
 	void rStat(const char* name, bool s);
 	bool resolve();
 	
 	Class* get_class(const char* ns, const char* cn);
+	const MethodInfo* get_function(const char* ns, const char* cn, const char* sigstr     );
+	std::vector<std::string> get_signature(const char* signature);
+	std::string alias(std::string signature);
 	void* class_field(Class* klass, FieldInfo* field);
+	void* instance_field(void* ptr, Class* k, FieldInfo* f);
 	const MethodInfo* function(Class* c, const char* name);
 	const MethodInfo* function_signature(Class* c, std::vector<std::string> sig);
 	void* la_thunkager(void** target, void* handler);

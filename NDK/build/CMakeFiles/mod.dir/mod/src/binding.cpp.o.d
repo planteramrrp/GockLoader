@@ -153,4 +153,6 @@ CMakeFiles/mod.dir/mod/src/binding.cpp.o: \
   /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/optional \
   /home/plantera/Code/opentl/terraria/NDK/mod/include/hook.h \
   /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/dlfcn.h \
-  /home/plantera/Code/opentl/terraria/NDK/and64inlinehook/And64InlineHook.hpp
+  /home/plantera/Code/opentl/terraria/NDK/and64inlinehook/And64InlineHook.hpp \
+  /home/plantera/Code/opentl/terraria/NDK/mod/include/helper.h \
+  /home/plantera/Code/opentl/terraria/NDK/mod/include/api.h

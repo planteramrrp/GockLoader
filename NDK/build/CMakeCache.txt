@@ -21,7 +21,7 @@ ANDROID_ABI:UNINITIALIZED=arm64-v8a
 ANDROID_PLATFORM:UNINITIALIZED=android-30
 
 //No help, variable specified on the command line.
-ANDROID_STL:UNINITIALIZED=c++_shared
+ANDROID_STL:UNINITIALIZED=c++_static
 
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=/home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-addr2line

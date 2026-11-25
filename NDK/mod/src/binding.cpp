@@ -8,70 +8,70 @@
 #include <unordered_map>
 
 #include "hook.h"
+#include "helper.h"
+#include "api.h"
 
 #define LOG_TAG "GockLoader uwu nya"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 
+
+
+struct HookFrame;
+struct HookInfo;
+
+
+JSValue to_js(JSContext* ctx, void* obj, const Il2Cpp::Type* type);
+void* localize(JSContext* ctx, JSValueConst v, int typeenum, void* out);
+
+static JSValue ConstructNativeObject(JSContext* ctx, int64_t pval, int64_t cpval);
+JSValue unbox(JSContext* ctx, Il2Cpp::Object* r, const Il2Cpp::Type* type);
+
+static JSValue ndkcall(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, int magic, JSValue* data);
+
+extern "C" __attribute__((naked)) void* NativeFunctionHookBridge();
+extern "C" uint64_t NativeFunctionHookHandler(void* p, HookFrame* f);
+static JSValue NativeFunctionHook(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, int magic, JSValue* data);
+
+static JSValue NativeClassCtor(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+static JSValue NativeClassNew(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+static JSValue NativeClassRead(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+static JSValue NativeClassWrite(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+
+static JSValue NativeObjectCtor(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+static JSValue NativeObjectCall(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, int magic, JSValue* data);
 static JSValue NativeObjectRead(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+static JSValue NativeObjectWrite(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+static JSValue NativeObjectWrap(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+static JSValue NativeObjectUnwrap(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
 
-std::string alias(std::string signature){
-	if(signature == "bool")		 return "System.Boolean";
-	else if(signature == "byte")	 return "System.Byte";
-	else if(signature == "sbyte")	 return "System.SByte";
-	else if(signature == "char") 	 return "System.Char";
-	else if(signature == "decimal")  return "System.Decimal";
-	else if(signature == "double") 	 return "System.Double";
-	else if(signature == "float") 	 return "System.Single";
-	else if(signature == "int") 	 return "System.Int32";
-	else if(signature == "uint") 	 return "System.UInt32";
-	else if(signature == "nint") 	 return "System.IntPtr";
-	else if(signature == "nuint") 	 return "System.UIntPtr";
-	else if(signature == "long") 	 return "System.Int64";
-	else if(signature == "ulong") 	 return "System.UInt64";
-	else if(signature == "short") 	 return "System.Int16";
-	else if(signature == "ushort") 	 return "System.UInt16";
-	else if(signature == "object") 	 return "System.Object";
-	else if(signature == "string") 	 return "System.String";
-	else if(signature == "delegate") return "System.Delegate";
-	else if(signature == "dynamic")  return "System.Object";
-	else if(signature == "Type")	 return "System.Type";
-	else return signature;
-}
-std::vector<std::string> get_signature(const char* signature){
-	size_t i = 0;
-	std::string str = signature;
-	std::vector<std::string> sig = {};
-	i = str.find_first_of(" \t\n", i);	
-	if(i == std::string::npos){
-		sig.push_back(signature);
-		return sig;
+static JSValue log(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv);
+void bind(JSContext* ctx);
+
+bool is_ref(const Il2Cpp::Type* t){
+	switch(t->type){
+		case Il2Cpp::TYPE_CLASS:
+		case Il2Cpp::TYPE_OBJECT:
+		case Il2Cpp::TYPE_SZARRAY:
+		case Il2Cpp::TYPE_ARRAY:
+			return true;
+		case Il2Cpp::TYPE_GENERICINST:
+		case Il2Cpp::TYPE_VALUETYPE:
+			return !Il2Cpp::class_is_valuetype(Il2Cpp::class_from_type(t));
+		default:
+			return false;
 	}
-	i = str.find_first_not_of(" \t\n", i);	
-	size_t next = str.find_first_of(" \t\n(", i);
-	sig.emplace_back(str.substr(i, next - i));
-
-	i = str.find_first_of("(", i);	
-	if(i == std::string::npos) return sig;
-	while(i != std::string::npos){
-		i++;
-		i = str.find_first_not_of(" \t\n,", i);
-		size_t next = str.find_first_of(" \t\n,)", i);
-		sig.emplace_back(alias(str.substr(i, next - i)));
-		size_t aend = str.find_first_of(",", next);
-		i = aend;
-	};
-	return sig;
 }
 
 static JSValue log(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv){
     const char* arg = JS_ToCString(ctx, argv[0]);
-    LOGI("tl.log: %s\n", arg);
+	__android_log_print(ANDROID_LOG_INFO, "tl", "tl.log: %s\n", arg);
 
     JS_FreeCString(ctx, arg);
     return JS_UNDEFINED;
 }
-JSValue to_js(JSContext* ctx, void* obj, int typeenum){
-	switch(typeenum){
+JSValue to_js(JSContext* ctx, void* obj, const Il2Cpp::Type* type){
+	switch(type->type){
+				break;
 		case Il2Cpp::TYPE_BOOLEAN:	
 			LOGI("bool return\n"); 
 			return JS_NewBool(ctx, *(bool*)obj);
@@ -110,30 +110,158 @@ JSValue to_js(JSContext* ctx, void* obj, int typeenum){
 			return JS_NewFloat64(ctx, *(double*)obj);
 		case Il2Cpp::TYPE_STRING: {
 			LOGI("string return\n");
-			Il2Cpp::String* s = (Il2Cpp::String*)obj;
+			Il2Cpp::String* s = *(Il2Cpp::String**)obj;
+			LOGI("chars=%s len=%d", s->chars, s->length);
 			return JS_NewStringUTF16(ctx, s->chars, s->length);
+		} 
+
+		case Il2Cpp::TYPE_GENERICINST:
+		case Il2Cpp::TYPE_VALUETYPE: {
+			LOGI("valuetype/genericinst return\n");
+
+			Il2Cpp::Class* k = Il2Cpp::class_from_type(type);
+			if(Il2Cpp::class_is_valuetype(k)){
+				if(Il2Cpp::class_is_enum(k))
+					return to_js(ctx, obj, Il2Cpp::class_enum_basetype(k));
+				// handle enums
+				return ConstructNativeObject(ctx, (int64_t)obj, (int64_t)k);
+			}
 		} default:
 			LOGI("obj return\n");
-			return JS_UNDEFINED;
+
+			return ConstructNativeObject(ctx, (int64_t)obj, (int64_t)Il2Cpp::object_get_class((Il2Cpp::Object*)obj));
+			// return JS_UNDEFINED;
 	}
 }
-static JSValue ConstructNativeObject(JSContext* ctx, int64_t pval){
+void* localize(JSContext* ctx, JSValueConst v, int typeenum, void* out){
+	if (JS_IsNull(v)){
+		LOGI("null conv");
+		return nullptr;
+	} else if (JS_IsUndefined(v)){
+		LOGI("undefined conv");
+		return nullptr;
+	} else if (JS_IsException(v)){
+		LOGI("oh shit\n");
+		return nullptr;
+	}
+	switch(typeenum){
+		case Il2Cpp::TYPE_BOOLEAN:	{
+			LOGI("bool conv\n"); 
+			
+			*(bool*)out = JS_ToBool(ctx, v);
+			return out;
+		} case Il2Cpp::TYPE_CHAR:	{
+			const char* cstr = JS_ToCString(ctx, v);
+			LOGI("char conv: %s", cstr);
+
+			void* p = (void*)Il2Cpp::string_new(cstr);
+			JS_FreeCString(ctx, cstr);
+			return p;
+		} case Il2Cpp::TYPE_I1: 	{
+			int32_t n = 0;
+			JS_ToInt32(ctx, &n, v);
+
+			LOGI("byte conv: %d", n);
+			*(int8_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_U1: 	{
+			uint32_t n = 0;
+			JS_ToUint32(ctx, &n, v);
+
+			LOGI("ubyte conv: %d", n);
+			*(uint8_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_I2: 	{
+			int32_t n = 0;
+			JS_ToInt32(ctx, &n, v);
+
+			LOGI("short conv: %d", n);
+			*(int16_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_U2: 	  	{
+			uint32_t n = 0;
+			JS_ToUint32(ctx, &n, v);
+
+			LOGI("ushort conv: %d", n);
+			*(uint16_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_I4: 	{
+			int32_t n = 0;
+			JS_ToInt32(ctx, &n, v);
+
+			LOGI("int32 conv: %d", n);
+			*(int32_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_U4: 	{
+			uint32_t n = 0;
+			JS_ToUint32(ctx, &n, v);
+
+			LOGI("uint32 conv: %d", n);
+			*(uint32_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_I8: 	{
+			int64_t n = 0;
+			JS_ToInt64(ctx, &n, v);
+
+			LOGI("int64 conv: %ld", n);
+			*(int64_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_U8:	{
+			uint64_t n = 0;
+			JS_ToBigUint64(ctx, &n, v);
+
+			LOGI("uint64 conv: %lu", n);
+			*(uint64_t*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_R4:	{
+			double n = 0;
+			JS_ToFloat64(ctx, &n, v);
+
+			LOGI("float conv: %f", n);
+			*(float*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_R8: 	{
+			double n = 0;
+			JS_ToFloat64(ctx, &n, v);
+
+			LOGI("float conv: %f", n);
+			*(double*)out = n;
+			return out;
+		} case Il2Cpp::TYPE_STRING: {
+			const char* cstr = JS_ToCString(ctx, v);
+			LOGI("str conv: %s", cstr);
+
+			void* p = (void*)Il2Cpp::string_new(cstr);
+			JS_FreeCString(ctx, cstr);
+			return p;
+		} default: {
+			int64_t t;
+			JSValue ptr = JS_GetPropertyStr(ctx, v, "ptr");
+			JS_ToBigInt64(ctx, &t, ptr);
+			JS_FreeValue(ctx, ptr);
+			LOGI("ptr conv: %ld", t);
+			return (void*)t;
+		}
+	}
+}
+static JSValue ConstructNativeObject(JSContext* ctx, int64_t pval, int64_t cpval){
 	JSValue target = JS_NewObject(ctx);
-	JS_SetPropertyStr(ctx, target, "ptr", JS_NewInt64(ctx, pval));
+	JS_SetPropertyStr(ctx, target, "ptr", JS_NewBigInt64(ctx, pval));
+	JS_SetPropertyStr(ctx, target, "cptr", JS_NewBigInt64(ctx, cpval));
 
 	JSValue handler = JS_NewObject(ctx);
 	JS_SetPropertyStr(ctx, handler, "get", JS_NewCFunction(ctx, NativeObjectRead, "NativeObjectRead", 3));
-	// JS_SetPropertyStr(ctx, handler, "set", JS_NewCFunction(ctx, NativeObjectWrite, "NativeObjectWrite", 3));
+	JS_SetPropertyStr(ctx, handler, "set", JS_NewCFunction(ctx, NativeObjectWrite, "NativeObjectWrite", 3));
 	
 	JSValue proxy = JS_NewProxy(ctx, target, handler);
-	// JS_SetPropertyStr(ctx, proxy, "ptr", JS_NewInt64(ctx, pval));
+	// JS_SetPropertyStr(ctx, proxy, "ptr", JS_NewBigInt64(ctx, pval));
 
 	if(JS_IsException(proxy)) LOGI("coudnt set the pwoxy :c");
 
 	JS_FreeValue(ctx, target);
 	JS_FreeValue(ctx, handler);
 
-	LOGI("object to %ld constructed!\n", pval);
+	LOGI("object to %ld of class %ld constructed!\n", pval, cpval);
 
 	return proxy;
 }
@@ -158,144 +286,93 @@ static JSValue NativeClassNew(JSContext* ctx, JSValueConst this_val, int argc, J
 	JS_FreeCString(ctx, nsstr);
 	JS_FreeCString(ctx, cnstr);
 
-	return ConstructNativeObject(ctx, reinterpret_cast<int64_t>((void*)obj));
+	return ConstructNativeObject(ctx, reinterpret_cast<int64_t>((void*)obj), reinterpret_cast<int64_t>(klass));
 }
-JSValue unbox(JSContext* ctx, Il2Cpp::Object* r, int typeenum){
-	JSValue ret;
-	if(typeenum == Il2Cpp::TYPE_STRING) ret = to_js(ctx, r, typeenum);
-	else ret = to_js(ctx, Il2Cpp::object_unbox(r), typeenum);
-	
-	if(JS_IsUndefined(ret)) return ConstructNativeObject(ctx, (int64_t)(void*)r);
-	return ret;
+JSValue unbox(JSContext* ctx, Il2Cpp::Object* r, const Il2Cpp::Type* type){
+	if(!r) return JS_NULL;
+	if(type->type == Il2Cpp::TYPE_STRING) return to_js(ctx, r, type);
+	if(is_ref(type)) return ConstructNativeObject(ctx, (int64_t)r, (int64_t)Il2Cpp::object_get_class(r));
+	return to_js(ctx, Il2Cpp::object_unbox(r), type);
 }
 static JSValue ndkcall(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, int magic, JSValue* data){
 	LOGI("-------------- ndkalled! --------------\n");
 
-	// Il2Cpp::Thread* ndkcallthread = Il2Cpp::thread_attach(Il2Cpp::domain_get()); // !!
+	int64_t fptr;
+	JS_ToBigInt64(ctx, &fptr, data[0]);
+	
+	LOGI("fptr %ld", fptr);
 
-	const char* ns = JS_ToCString(ctx, data[0]);
-	const char* cn = JS_ToCString(ctx, data[1]);
-	const char* sigstr = JS_ToCString(ctx, data[2]);
-
-
-	Il2Cpp::Class* c = Il2Cpp::get_class(ns, cn);
-	if(!c) return JS_UNDEFINED;
-
-	std::vector<std::string> signature = get_signature(sigstr);
-	for(std::string type : signature){
-		LOGI("OwO typed %s\n", type.c_str());
-	}
-
-	const Il2Cpp::MethodInfo* fn = Il2Cpp::function_signature(c, signature);
+	const Il2Cpp::MethodInfo* fn = (Il2Cpp::MethodInfo*)fptr;
 	if(!fn) return JS_UNDEFINED; // handle!!
 
+	LOGI("name: %s", fn->name);
 	
 	bool instanceFn = false;
-	instanceFn = argc == signature.size();
+	instanceFn = argc == fn->parameters_count + 1;
 
 	if(instanceFn) LOGI("meow now setting arguments on instance function! >_<\n");
 	else LOGI("meow now setting arguments on static function! >_<\n");
-	
-	union MType {
-		bool b;
-		int8_t i8;
-		uint8_t u8;
-		int16_t i16;
-		uint16_t u16;
-		int32_t i32;
-		uint32_t u32;
-		int64_t i64;
-		uint64_t u64;
-		float f;
-		double d;
-		void* ptr;
-	};
 
-	std::vector<MType> argvals(argc - instanceFn);
 	std::vector<void*> parr(argc - instanceFn);
+	std::vector<void*> argvals(argc - instanceFn);
 	
 	LOGI("argc: %d", argc);
 	int tId = 0;
-	// TODO: marshal by native type from signature
+	// for(int i = instanceFn; i < argc; i++, tId++) parr[tId] = localize(ctx, argv[i], fn->parameters[tId]->type, &argvals[tId]);
 	for(int i = instanceFn; i < argc; i++, tId++){
-		if(JS_IsNumber(argv[i])){
-			int32_t n = 0;
-			JS_ToInt32(ctx, &n, argv[i]);
-			LOGI("int32 arg: %d", n);
-			argvals[tId].i32 = n;
-			parr[tId] = &argvals[tId].i32;
-
-		} else if (JS_IsBigInt(argv[i])){
-			int64_t n = 0;
-			JS_ToBigInt64(ctx, &n, argv[i]);
-			LOGI("int64 arg: %ld", n);
-			argvals[tId].i64 = n;
-			parr[tId] = &argvals[tId].i64;	
-
-		} else if (JS_IsString(argv[i])){
-			const char* cstr = JS_ToCString(ctx, argv[i]);
-			LOGI("str arg: %s", cstr);
-
-			Il2Cpp::String* str = Il2Cpp::string_new(cstr);
-			parr[tId] = str;
-
-			JS_FreeCString(ctx, cstr);
-
-		} else if (JS_IsBool(argv[i])){
-			argvals[tId].b = JS_ToBool(ctx, argv[i]);
-			LOGI("bool arg: %d", argvals[tId].b);
-			parr[tId] = &argvals[tId].b;
-
-		} else if (JS_IsNull(argv[i])){
-			parr[tId] = nullptr;
-			LOGI("null arg");
-
-		} else if (JS_IsUndefined(argv[i])){
-			parr[tId] = nullptr;
-			LOGI("undefined arg");
-
-		} else if (JS_IsObject(argv[i])){
-			int64_t t;
-			JSValue ptr = JS_GetPropertyStr(ctx, argv[i], "ptr");
-			JS_ToInt64(ctx, &t, ptr);
-			LOGI("ptr arg: %ld", t);
-			parr[tId] = reinterpret_cast<void*>(t);
-			JS_FreeValue(ctx, ptr);
-
-		} else if (JS_IsException(argv[i])){
-			LOGI("oh shit\n");
+		const Il2Cpp::Type* type = fn->parameters[tId];
+		int type_enum = type->type;
+	
+		if(type_enum == Il2Cpp::TYPE_VALUETYPE || type_enum == Il2Cpp::TYPE_GENERICINST){
+			Il2Cpp::Class* type_class = Il2Cpp::class_from_type(type);
+			if(Il2Cpp::class_is_enum(type_class)) type_enum = Il2Cpp::class_enum_basetype(type_class)->type;
 		}
+		parr[tId] = localize(ctx, argv[i], type_enum, &argvals[tId]);
 	}
 
 	void** fparr = parr.empty() ? nullptr : parr.data();
 
 	Il2Cpp::Exception* exception = nullptr;
-	Il2Cpp::Object* r;
+
+	void* self = nullptr;
+	Il2Cpp::Object* r = nullptr;
 	LOGI("calling native function %ld...\n", reinterpret_cast<int64_t>(fn->methodPointer));
 	if(instanceFn){
 		JSValue v = JS_GetPropertyStr(ctx, argv[0], "ptr");
 
 		int64_t n = 0;
-		JS_ToInt64(ctx, &n, v);
+		JS_ToBigInt64(ctx, &n, v);
 
 		LOGI("running instance function on %ld", n);	
 		JS_FreeValue(ctx, v);
 	
-		void* zhe = reinterpret_cast<void*>(n);
-		if(Il2Cpp::class_is_valuetype(fn->klass)) zhe = Il2Cpp::object_unbox((Il2Cpp::Object*)zhe);
+		self = reinterpret_cast<void*>(n);
+		// if(Il2Cpp::class_is_valuetype(Il2Cpp::method_get_class(fn))) self = Il2Cpp::object_unbox((Il2Cpp::Object*)self);
 
-		r = Il2Cpp::runtime_invoke(fn, zhe, fparr, &exception); // handle
-	} else	
-		r = Il2Cpp::runtime_invoke(fn, nullptr, fparr, &exception);
+		r = Il2Cpp::runtime_invoke(fn, self, fparr, &exception); // handle
+	} else{
+		if(strcmp(fn->name, ".ctor") == 0){
+			LOGI("running ctor~~~~ OwO");
+			self = Il2Cpp::object_new(Il2Cpp::method_get_class(fn));
+			r = Il2Cpp::runtime_invoke(fn, self, fparr, &exception);
+		} else
+			r = Il2Cpp::runtime_invoke(fn, nullptr, fparr, &exception);
+	}
 	if(exception != nullptr){
 		LOGI("ther been a fucki wucki in C# awh...\n");	
+
+		char msg[256];
+		Il2Cpp::format_exception(exception, msg, 256); 		
+		LOGI("%s", msg);
 		// handle
 	}
 
-	int typeenum = fn->return_type->type;
+	const Il2Cpp::Type* type = fn->return_type;
 	LOGI("preparing return object...\n");
 	if(r == nullptr){
-		if(typeenum == Il2Cpp::TYPE_VOID){
+		if(type->type == Il2Cpp::TYPE_VOID){
+			if(self != nullptr) return ConstructNativeObject(ctx, (int64_t)self, (int64_t)Il2Cpp::method_get_class(fn));
+
 			LOGI("void return\n");
 			return JS_UNDEFINED;
 		} else {
@@ -304,71 +381,190 @@ static JSValue ndkcall(JSContext* ctx, JSValueConst this_val, int argc, JSValueC
 		}
 		// handle
 	} else {
-		JSValue unboxed = unbox(ctx, r, typeenum);
-
-		// if(!JS_IsUndefined(unboxed)) return unboxed;
-		// else {
-		// 	LOGI("other return\n");
-
-		// 	int64_t p = reinterpret_cast<int64_t>((void*)r);
-		// 	LOGI("ptr: %ld", p);
-
-		// 	return ConstructNativeObject(ctx, p);
-		// }
+		JSValue unboxed = unbox(ctx, r, type);
 		return unboxed;
 	}
-	// unreachale
-	LOGI("-------------- ndkall fininished! --------------\n");
 }
-std::unordered_map<void*,JSValue> hooks;
-extern "C" void NativeFunctionHookHandler(void* hooked){
-	void* ptr = *reinterpret_cast<void**>(hooked);
-	// TODO: make
-	LOGI("successfully executed hook to %p", ptr);
+struct HookFrame {
+	uint64_t x[8];
+	uint64_t d[8];
+	uint64_t x8;	
+	uint64_t* stack;
+};
+struct HookInfo {
+	JSContext* ctx;
+	Il2Cpp::MethodInfo* method;
+	JSValue hfn;
+};
+std::unordered_map<Il2Cpp::MethodInfo*,JSValue> hooks;
+extern "C" __attribute__((naked)) void* NativeFunctionHookBridge(){
+	asm volatile(
+		"sub sp, sp, #160		\n"
+		"stp x29, x30, [sp]		\n"
+		"mov x29, sp			\n"
+
+		"stp x0, x1, [sp, #16]	\n"
+		"stp x2, x3, [sp, #32]	\n"
+		"stp x4, x5, [sp, #48]	\n"
+		"stp x6, x7, [sp, #64]	\n"
+		"stp d0, d1, [sp, #80]	\n"
+		"stp d2, d3, [sp, #96]	\n"
+		"stp d4, d5, [sp, #112]	\n"
+		"stp d6, d7, [sp, #128]	\n"
+		"str x8,	 [sp, #144]	\n"
+		
+		"add x9, sp, #160		\n"
+		"str x9, [sp, #152]		\n"
+		
+		"mov x0, x16			\n"
+		"add x1, sp, #16		\n"
+		"bl NativeFunctionHookHandler		\n"
+		"mov x16, x0			\n"
+		
+		"ldp x0, x1, [sp, #16]	\n"
+		"ldp x2, x3, [sp, #32]	\n"
+		"ldp x4, x5, [sp, #48]	\n"
+		"ldp x6, x7, [sp, #64]	\n"
+		"ldp d0, d1, [sp, #80]	\n"
+		"ldp d2, d3, [sp, #96]	\n"
+		"ldp d4, d5, [sp, #112]	\n"
+		"ldp d6, d7, [sp, #128]	\n"
+		"ldr x8,	 [sp, #144]	\n"
+
+		"ldp x29, x30, [sp]		\n"
+		"add sp, sp, #160		\n"
+		
+		"cbz x16, 1f			\n"
+		"br x16					\n"
+		"1: ret					\n"
+		
+	);
+}
+extern "C" uint64_t NativeFunctionHookHandler(void* p, HookFrame* f){
+	LOGI("dispatcher");
 	
-	// JSValue fn = hooks[ptr];
-	// JSValue args[2];
-	// args[0] = JS_NewCFunction();;
-	// args[1] = ;
-	// JS_Call(hookctx, fn, JS_UNDEFINED, 
+	LOGI("regs x0=%lx x1=%lx x2=%lx x3=%lx x4=%lx x5=%lx", f->x[0], f->x[1], f->x[2], f->x[3], f->x[4], f->x[5]);	
+
+	HookInfo* h = (HookInfo*)p;
+	const Il2Cpp::MethodInfo* m = h->method;
+	bool instance = Il2Cpp::method_is_instance(m);
+	int argc = m->parameters_count;
+
+	JSContext* ctx = h->ctx;
+
+	JSRuntime* rt = JS_GetRuntime(ctx);
+	JS_UpdateStackTop(rt);
+	LOGI("js runtime updated >w<");
+
+
+	LOGI("hook running %d %s(%d)", m->return_type->type, m->name, argc);
+
+	int ngrn  = 0, nsrn = 0, nstack = 0;
+	auto place = [&](bool isFloat) -> void* {
+		if(isFloat && nsrn < 8) return &f->d[nsrn++];
+		if(!isFloat && ngrn < 8) return &f->x[ngrn++];
+		return &f->stack[nstack++];
+	};
+
+	JSValue jsargs[argc+1+instance];
+	
+	JSValue fnptr = JS_NewBigInt64(ctx, (int64_t)m);
+	jsargs[0] = JS_NewCFunctionData(ctx, ndkcall, 0, 0, 1, &fnptr);	
+	JS_FreeValue(ctx, fnptr);
+
+	if(instance){
+		jsargs[1] = ConstructNativeObject(ctx, *(int64_t*)place(false), (int64_t)Il2Cpp::method_get_class(m));
+		LOGI("instance");
+	}
+	LOGI("%d params", argc);
+	for(int i = 0; i < argc; i++){
+		const Il2Cpp::Type* type = m->parameters[i];
+		bool byref = Il2Cpp::type_is_byref(type);
+
+		LOGI("p%d type=%d byref=%d ngrn=%d slot=%lx", i, type->type, (int)byref, ngrn, f->x[ngrn < 8 ? ngrn : 7]);
+
+		void* val = place(!byref && (type->type == Il2Cpp::TYPE_R4 || type->type == Il2Cpp::TYPE_R8));	
+		if(byref) val = *(void**)val;
+
+		JSValue jsv;
+		if(is_ref(type)){
+			void* o = *(void**)val;
+			jsv = o ? to_js(ctx, o, type) : JS_NULL;
+		} else
+			jsv = to_js(ctx, val, type);
+		
+		jsargs[i+1+instance] = jsv;	
+	}
+
+	bool retFloat = m->return_type->type == Il2Cpp::TYPE_R4 || m->return_type->type == Il2Cpp::TYPE_R8;
+	void* retSlot = retFloat ? (void*)&f->d[0] : (void*)&f->x[0];
+
+	LOGI("calling hook js function...");
+	JSValue ret = JS_Call(ctx, h->hfn, JS_UNDEFINED, argc+1+instance, jsargs);
+
+	if(JS_IsException(ret)){
+
+	JSValue exception = JS_GetException(ctx);
+	const char* errstr = JS_ToCString(ctx, exception);
+	if(errstr){
+		LOGI("hook js exception: %s", errstr);
+		JS_FreeCString(ctx, errstr);
+	}
+	JS_FreeValue(ctx, exception);
+
+	}
+	
+
+	const Il2Cpp::Type* return_type = m->return_type;
+	int type_enum = return_type->type;
+	if(type_enum != Il2Cpp::TYPE_VOID && !JS_IsUndefined(ret) && !JS_IsException(ret)){
+		if(type_enum == Il2Cpp::TYPE_VALUETYPE || type_enum == Il2Cpp::TYPE_GENERICINST){
+			Il2Cpp::Class* k = Il2Cpp::class_from_type(return_type);
+			if(Il2Cpp::class_is_enum(k)) type_enum = Il2Cpp::class_enum_basetype(k)->type;
+		}
+		*(uint64_t*)retSlot = 0;
+		void* r = localize(ctx, ret, type_enum, retSlot);
+		if(r != retSlot) *(void**)retSlot = r;
+	}
+	
+	for(int i = 0; i < argc + 1 + instance; i++) JS_FreeValue(ctx, jsargs[i]);
+	JS_FreeValue(ctx, ret);
+	
+	return 0;
+
+	// fallback?
+
+	// if(handled) return 0;
+	// return (uint64_t)m->methodPointer;
+};
+void hook(JSContext* ctx, const Il2Cpp::MethodInfo* fn, JSValue handler){
+    Il2Cpp::MethodInfo* tgt = new Il2Cpp::MethodInfo;
+	*tgt = *fn;
+	HookInfo* h = new HookInfo{ ctx, tgt, handler };
+    A64HookFunction((void*)(fn->methodPointer), Il2Cpp::la_thunkager((void**)h, (void*)&NativeFunctionHookBridge), (void**)&tgt->methodPointer);
+
+	LOGI("tgt: %p", tgt);
+
 }
 static JSValue NativeFunctionHook(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv, int magic, JSValue* data){
 	LOGI("hook!");
+	
+	int64_t fptr;
+	JS_ToBigInt64(ctx, &fptr, data[0]);
+	const Il2Cpp::MethodInfo* fn = (Il2Cpp::MethodInfo*)fptr;
 
-	const char* ns = JS_ToCString(ctx, data[0]);
-	const char* cn = JS_ToCString(ctx, data[1]);
-	const char* sigstr = JS_ToCString(ctx, data[2]);
-		
-	LOGI("%s::%s::%s", ns, cn, sigstr);
-
-	Il2Cpp::Class* c = Il2Cpp::get_class(ns, cn);
-	if(c == nullptr) return JS_UNDEFINED;
-
-	LOGI("found class");
-
-	std::vector<std::string> signature = get_signature(sigstr);
-	for(std::string type : signature){
-		LOGI("=w= typed %s\n", type.c_str());
-	}
-
-	const Il2Cpp::MethodInfo* fn;
-
-	if(signature.size() > 1){
-		fn = Il2Cpp::function_signature(c, signature);
-	} else {
-		LOGI("no signature, falling back to Il2Cpp::function()");
-		fn = Il2Cpp::function(c, sigstr);
-	}
 	if(!fn) return JS_UNDEFINED; // handle!!
 	
     // maybe pass MethodInfo* directly if needed
-    void** tgt = new void*;
-    A64HookFunction(reinterpret_cast<void*>(fn->methodPointer), Il2Cpp::la_thunkager(tgt, (void*)&NativeFunctionHookHandler), tgt);
+    // Il2Cpp::MethodInfo* tgt = new Il2Cpp::MethodInfo;
+	// *tgt = *fn;
+	// HookInfo* h = new HookInfo{ ctx, tgt, JS_DupValue(ctx, argv[0]) };
+    // A64HookFunction((void*)(fn->methodPointer), Il2Cpp::la_thunkager((void**)h, (void*)&NativeFunctionHookBridge), (void**)&tgt->methodPointer);
+    hook(ctx, fn, JS_DupValue(ctx, argv[0]));
 
-	hooks[*tgt] = argv[0];
-	// hookctx = ctx; ???
-
-	LOGI("tgt: %p", *tgt);
+	const char* strfn = JS_ToCString(ctx, argv[0]);
+	LOGI("hook fn is %s", strfn);
+	JS_FreeCString(ctx, strfn);
 
 	return JS_UNDEFINED;
 }
@@ -388,39 +584,55 @@ static JSValue NativeClassRead(JSContext* ctx, JSValueConst this_val, int argc, 
 	const char* cnstr = JS_ToCString(ctx, cn);
 	
 	
-	LOGI("Accessed [%s]!!!\n", prop);
-
-	LOGI("%s::%s\n", nsstr, cnstr);
+	LOGI("%s::%s::%s\n", nsstr, cnstr, prop);
 	
 	Il2Cpp::Class* klass = Il2Cpp::get_class(nsstr, cnstr);
 	if(Il2Cpp::FieldInfo* field = Il2Cpp::class_get_field_from_name(klass, prop); field != nullptr){
 		LOGI("field!");
 
 		const Il2Cpp::Type* type = Il2Cpp::field_get_type(field);
+		// 0x0040 ???
 		if(field->type->attrs & 0x0040){
 			void* field_ptr = Il2Cpp::class_field(klass, field);
 			if(field_ptr != nullptr){
-				return to_js(ctx, field_ptr, type->type);	
+				return to_js(ctx, field_ptr, type);	
 			}
 		}
 			
 		Il2Cpp::Object* obj = Il2Cpp::field_get_value_object(field, nullptr);
-		return unbox(ctx, obj, type->type);
 
 		JS_FreeCString(ctx, prop);
 		JS_FreeValue(ctx, ns);
 		JS_FreeValue(ctx, cn);
 		JS_FreeCString(ctx, nsstr);
 		JS_FreeCString(ctx, cnstr);
-	}
 
-	JSValue data[3];
-	data[0] = JS_DupValue(ctx, ns);
-	data[1] = JS_DupValue(ctx, cn);
-	data[2] = JS_DupValue(ctx, argv[1]);
+		return unbox(ctx, obj, type);
+	} 	LOGI("not field");
+	if(const Il2Cpp::PropertyInfo* property = Il2Cpp::class_get_property_from_name(klass, prop); property != nullptr){
+		LOGI("property");
 
-	JSValue func = JS_NewCFunctionData(ctx, ndkcall, 0, 0, 3, data);	
-	JS_SetPropertyStr(ctx, func, "hook", JS_NewCFunctionData(ctx, NativeFunctionHook, 1, 0, 3, data));
+		const Il2Cpp::MethodInfo* get = Il2Cpp::property_get_get_method(const_cast<Il2Cpp::PropertyInfo*>(property));
+		Il2Cpp::Exception* ex = nullptr;
+		Il2Cpp::Object* robj = Il2Cpp::runtime_invoke(get, nullptr, nullptr, &ex);
+
+		JS_FreeCString(ctx, prop);
+		JS_FreeValue(ctx, ns);
+		JS_FreeValue(ctx, cn);
+		JS_FreeCString(ctx, nsstr);
+		JS_FreeCString(ctx, cnstr);
+
+		return unbox(ctx, robj, get->return_type);
+	}	LOGI("not property");
+
+
+	JSValue data[1];
+	int64_t ptr = reinterpret_cast<int64_t>(Il2Cpp::get_function(nsstr, cnstr, prop));
+	LOGI("ptr is %ld", ptr);
+	data[0] = JS_DupValue(ctx, JS_NewBigInt64(ctx, ptr));
+
+	JSValue func = JS_NewCFunctionData(ctx, ndkcall, 0, 0, 1, data);	
+	JS_SetPropertyStr(ctx, func, "hook", JS_NewCFunctionData(ctx, NativeFunctionHook, 1, 0, 1, data));
 
 	JS_FreeCString(ctx, prop);
 	JS_FreeValue(ctx, ns);
@@ -485,13 +697,13 @@ static JSValue NativeClassWrite(JSContext* ctx, JSValueConst this_val, int argc,
 	} else if (JS_IsObject(argv[2])){
 		int64_t t;
 		JSValue ptr = JS_GetPropertyStr(ctx, argv[2], "ptr");
-		JS_ToInt64(ctx, &t, ptr);
+		JS_ToBigInt64(ctx, &t, ptr);
 		*static_cast<void**>(Il2Cpp::class_field(klass, field)) = reinterpret_cast<void*>(t);
 
 		JS_FreeValue(ctx, ptr);
 
 	} else if (JS_IsException(argv[2])){
-		LOGI("oh shit\n");
+		LOGI("NativeClassWrite had a fcuki wucki :o\n");
 	}
 
 	if(field != nullptr){
@@ -526,16 +738,26 @@ static JSValue NativeObjectCall(JSContext* ctx, JSValueConst this_val, int argc,
 static JSValue NativeObjectRead(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv){
 	LOGI("NativeObjectReadd uwu");
 
-	JSValue pval = JS_GetPropertyStr(ctx, argv[0], "ptr");	
 	const char* prop = JS_ToCString(ctx, argv[1]);
 
 	if(prop && strcmp(prop, "ptr") == 0){
+		LOGI("passing ptr as is...");
 		JS_FreeCString(ctx, prop);
 		return JS_GetPropertyStr(ctx, argv[0], "ptr");
 	}
+	if(!prop){
+		LOGI("passing obj directly...");
+		return JS_DupValue(ctx, argv[0]);
+	}
+
+	JSValue pval = JS_GetPropertyStr(ctx, argv[0], "ptr");	
+	JSValue cpval = JS_GetPropertyStr(ctx, argv[0], "cptr");
 
 	int64_t pint = 0;
-	JS_ToInt64(ctx, &pint, pval);
+	JS_ToBigInt64(ctx, &pint, pval);
+
+	int64_t cpint = 0;
+	JS_ToBigInt64(ctx, &cpint, cpval);
 
 	LOGI("read %s of %ld owo", prop, pint);
 	
@@ -543,55 +765,128 @@ static JSValue NativeObjectRead(JSContext* ctx, JSValueConst this_val, int argc,
 
 	LOGI("object %p found!", obj);
 
-	Il2Cpp::Class* klass = Il2Cpp::object_get_class(obj);
+	// Il2Cpp::Class* klass = Il2Cpp::object_get_class(obj);
+	Il2Cpp::Class* klass = reinterpret_cast<Il2Cpp::Class*>(cpint);
 
 	LOGI("class %s found!", Il2Cpp::class_get_name(klass));
 
+	if(prop){
+
 	if(Il2Cpp::FieldInfo* field = Il2Cpp::class_get_field_from_name(klass, prop); field != nullptr){
 		LOGI("field");
-		void* value;
 
 		const Il2Cpp::Type* type = Il2Cpp::field_get_type(field);
-		Il2Cpp::field_get_value(obj, field, value);
-		return to_js(ctx, value, type->type);
+
+		JS_FreeValue(ctx, pval);
+		JS_FreeCString(ctx, prop);
+
+		void* addr = instance_field(obj, klass, field);
+		if(is_ref(type)){
+			void* o = *(void**)addr;
+			return o ? to_js(ctx, o, type) : JS_NULL;
+		}
+
+		return to_js(ctx, addr, type);
 	} 	LOGI("not field");
 	if(const Il2Cpp::PropertyInfo* property = Il2Cpp::class_get_property_from_name(klass, prop); property != nullptr){
-		// TODO: apply to ClassRead too
 		LOGI("property");
 		const Il2Cpp::MethodInfo* get = Il2Cpp::property_get_get_method(const_cast<Il2Cpp::PropertyInfo*>(property));
 		Il2Cpp::Exception* ex = nullptr;
-		void* self = Il2Cpp::class_is_valuetype(klass) ? Il2Cpp::object_unbox(obj) : (void*)obj;
+		// void* self = Il2Cpp::class_is_valuetype(klass) ? Il2Cpp::object_unbox(obj) : (void*)obj;
+		void* self = (void*)obj;
+
 		Il2Cpp::Object* robj = Il2Cpp::runtime_invoke(get, self, nullptr, &ex);
-		return unbox(ctx, robj, get->return_type->type);
+
+		JS_FreeValue(ctx, pval);
+		JS_FreeCString(ctx, prop);
+
+		return unbox(ctx, robj, get->return_type);
 	}	LOGI("not property");
 
 	JSValue ns = JS_NewString(ctx, Il2Cpp::class_get_namespace(klass));
 	JSValue cn = JS_NewString(ctx, Il2Cpp::class_get_name(klass));
-	
-	JSValue data[3];
-	data[0] = JS_DupValue(ctx, ns);
-	data[1] = JS_DupValue(ctx, cn);
-	data[2] = JS_DupValue(ctx, argv[1]);
 
-	// TODO: pass object ptr in data
-	JSValue func = JS_NewCFunctionData(ctx, NativeObjectCall, 0, 0, 3, data);	
+	const char* nsstr = JS_ToCString(ctx, ns);
+	const char* cnstr = JS_ToCString(ctx, cn);
+
+	if(const Il2Cpp::MethodInfo* fn = Il2Cpp::get_function(nsstr, cnstr, prop); fn != nullptr){
+		JSValue data[1];
+		data[0] = JS_NewBigInt64(ctx, (int64_t)fn);
+
+		// TODO: pass object ptr in data
+		JSValue func = JS_NewCFunctionData(ctx, NativeObjectCall, 0, 0, 1, data);	
+		JS_SetPropertyStr(ctx, func, "hook", JS_NewCFunctionData(ctx, NativeFunctionHook, 1, 0, 1, data));
+
+		JS_FreeValue(ctx, pval);
+		JS_FreeCString(ctx, prop);
+		JS_FreeValue(ctx, ns);
+		JS_FreeValue(ctx, cn);
+		JS_FreeCString(ctx, nsstr);
+		JS_FreeCString(ctx, cnstr);
+
+		return func;
+	}
+
+	}
+	
+	LOGI("passing wrapped obj!");
 
 	JS_FreeCString(ctx, prop);
 	JS_FreeValue(ctx, pval);
-	JS_FreeValue(ctx, ns);
-	JS_FreeValue(ctx, cn);
 
 	LOGI("native obj read done!");
 
-	return func;
+	return JS_DupValue(ctx, argv[0]);
 }
 static JSValue NativeObjectWrite(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv){
 	LOGI("writing to object!!!!!");
 	
-	JSValue zhe = argv[0];
-	JSValue prop = argv[1];
+	Il2Cpp::Object* self;
+	Il2Cpp::Class* c;
+	
+	JSValue ptr = JS_GetPropertyStr(ctx, argv[0], "ptr");
+	JSValue cptr = JS_GetPropertyStr(ctx, argv[0], "cptr");
+
+	int64_t n;
+	JS_ToBigInt64(ctx, &n, ptr); self = (Il2Cpp::Object*)n;
+
+	int64_t nc;
+	JS_ToBigInt64(ctx, &nc, cptr); c = (Il2Cpp::Class*)nc;
+
+	const char* prop = JS_ToCString(ctx, argv[1]);
 	JSValue value = argv[2];
-	return JS_UNDEFINED;
+	const char* valuestr = JS_ToCString(ctx, value);
+
+	LOGI("writing %s to %s", valuestr, prop);
+
+	Il2Cpp::FieldInfo* field = Il2Cpp::class_get_field_from_name(c, prop);
+	if(field){
+
+	void* addr = instance_field((void*)self, c, field);
+	const Il2Cpp::Type* field_type = Il2Cpp::field_get_type(field);
+	Il2Cpp::Class* field_class = (field_type->type == Il2Cpp::TYPE_VALUETYPE || field_type->type == Il2Cpp::TYPE_GENERICINST) ? Il2Cpp::class_from_type(field_type) : nullptr;
+
+	if(field_class && Il2Cpp::class_is_valuetype(field_class) && !Il2Cpp::class_is_enum(field_class)){
+		JSValue sp = JS_GetPropertyStr(ctx, value, "ptr");
+
+		int64_t src = 0;
+		JS_ToBigInt64(ctx, &src, sp); JS_FreeValue(ctx, sp);
+		
+		uint32_t al = 0;
+		if(src) memcpy(addr, (void*)src, Il2Cpp::class_value_size(field_class, &al));
+	} else {
+		int type_enum = field_type->type;
+		if(field_class && Il2Cpp::class_is_enum(field_class)) type_enum = Il2Cpp::class_enum_basetype(field_class)->type;
+		void* localized = localize(ctx, value, type_enum, addr);
+		if(localized != addr) *(void**)addr = localized; // deref?
+	}
+	
+	}
+
+	// JS_FreeValue(ctx, ptr);
+	JS_FreeCString(ctx, valuestr);
+	JS_FreeCString(ctx, prop);
+	return JS_TRUE;
 }
 static JSValue NativeClassCtor(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv){
 	JSValue proto = JS_GetPropertyStr(ctx, this_val, "prototype");
@@ -604,7 +899,6 @@ static JSValue NativeClassCtor(JSContext* ctx, JSValueConst this_val, int argc, 
 
 	JSValue handler = JS_NewObject(ctx);
 	JS_SetPropertyStr(ctx, handler, "get", JS_NewCFunction(ctx, NativeClassRead, "NativeClassRead", 3));
-		// TODO			
 	JS_SetPropertyStr(ctx, handler, "set", JS_NewCFunction(ctx, NativeClassWrite, "NativeClassWrite", 3));
 	
 	JSValue proxy = JS_NewProxy(ctx, target, handler);
@@ -624,6 +918,7 @@ static JSValue NativeObjectCtor(JSContext* ctx, JSValueConst this_val, int argc,
 	
 	JSValue handler = JS_NewObject(ctx);
 	JS_SetPropertyStr(ctx, handler, "get", JS_NewCFunction(ctx, NativeObjectRead, "NativeObjectRead", 3));
+
 	JS_SetPropertyStr(ctx, handler, "set", JS_NewCFunction(ctx, NativeObjectWrite, "NativeObjectWrite", 3));
 	
 	JSValue proxy = JS_NewProxy(ctx, target, handler);
@@ -636,10 +931,6 @@ static JSValue NativeObjectCtor(JSContext* ctx, JSValueConst this_val, int argc,
 	return proxy;
 }
 static JSValue NativeObjectWrap(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv){
-	JSValue global = JS_GetGlobalObject(ctx);
-	JSValue noctor = JS_GetPropertyStr(ctx, global, "NativeObject");	
-	JSValue instance = JS_CallConstructor(ctx, noctor, 0, nullptr);
-
 	Il2Cpp::Object* o = nullptr;	
 	Il2Cpp::String* s = nullptr;	
 	const char* tstr = JS_ToCString(ctx, argv[1]);
@@ -682,6 +973,7 @@ static JSValue NativeObjectWrap(JSContext* ctx, JSValueConst this_val, int argc,
 		JS_ToInt32(ctx, &b, argv[0]);
 		Il2Cpp::Class* c = Il2Cpp::get_class("System", "Int32");
 		o = Il2Cpp::value_box(c, &b);	
+		LOGI("input: %d", b);
 	} else if (type == "uint"){
 		uint32_t b;
 		JS_ToUint32(ctx, &b, argv[0]);
@@ -718,29 +1010,28 @@ static JSValue NativeObjectWrap(JSContext* ctx, JSValueConst this_val, int argc,
 		s = Il2Cpp::string_new_utf16(b, l);
 		JS_FreeCString(ctx, u8s);
 		JS_FreeCStringUTF16(ctx, b);
-	} 
+	} else {
+		return JS_UNDEFINED;
+	}
 	// TODO implement remaining types !!!
 
-	if(o)	JS_SetPropertyStr(ctx, instance, "ptr", JS_NewInt64(ctx, reinterpret_cast<int64_t>((void*)o)));
-	if(s)	JS_SetPropertyStr(ctx, instance, "ptr", JS_NewInt64(ctx, reinterpret_cast<int64_t>((void*)s)));
+	if(o)	LOGI("wrapped %s %ld !! ^^\n", type.c_str(), reinterpret_cast<int64_t>((void*)o));
+	if(s)	LOGI("wrapped %s %ld !! ^^\n", type.c_str(), reinterpret_cast<int64_t>((void*)s));
 
-	LOGI("wrapped a %s !! ^^\n", type.c_str());
-	
-	JS_FreeValue(ctx, noctor);
-	JS_FreeValue(ctx, global);
-	return instance;
+	if(o)	return ConstructNativeObject(ctx, reinterpret_cast<int64_t>((void*)o), (int64_t)Il2Cpp::object_get_class(o));
+	if(s)	return ConstructNativeObject(ctx, reinterpret_cast<int64_t>((void*)s), (int64_t)Il2Cpp::object_get_class((Il2Cpp::Object*)s));
 }
 static JSValue NativeObjectUnwrap(JSContext* ctx, JSValueConst this_val, int argc, JSValueConst* argv){
 	LOGI("unwrap!");
 	JSValue v = JS_GetPropertyStr(ctx, argv[0], "ptr");
 
 	int64_t n;	
-	JS_ToInt64(ctx, &n, v);
+	JS_ToBigInt64(ctx, &n, v);
 	Il2Cpp::Object* o = reinterpret_cast<Il2Cpp::Object*>(n);
-	Il2Cpp::Class* c = o->klass;
+	Il2Cpp::Class* c = Il2Cpp::object_get_class(o);
 
 	const Il2Cpp::Type* t = Il2Cpp::class_get_type(c);
-	JSValue unboxed = unbox(ctx, o, t->type);
+	JSValue unboxed = unbox(ctx, o, t);
 
 	const char* cstr = JS_ToCString(ctx, unboxed);
 	LOGI("unwrapped %s", cstr);
@@ -749,7 +1040,7 @@ static JSValue NativeObjectUnwrap(JSContext* ctx, JSValueConst this_val, int arg
 
 	return unboxed;
 }
-void bind(JSContext* ctx){
+void bind(JSContext* ctx, std::string mod_path){
 	Il2Cpp::resolve();
 
 	JSValue global = JS_GetGlobalObject(ctx);
@@ -779,6 +1070,8 @@ void bind(JSContext* ctx){
 	JS_SetPropertyStr(ctx, global, "tl", tl);
 	JS_SetPropertyStr(ctx, tl, "log", JS_NewCFunction(ctx, log, "log", 1));
 
+	api::ConstructAPI(ctx, mod_path, tl);
+	
 	JS_FreeValue(ctx, proto);
 	JS_FreeValue(ctx, global);
 }

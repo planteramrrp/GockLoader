@@ -160,6 +160,30 @@ and64inlinehook/And64InlineHook.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/and64inlinehook/And64InlineHook.cpp.s
 .PHONY : and64inlinehook/And64InlineHook.cpp.s
 
+mod/src/api.o: mod/src/api.cpp.o
+.PHONY : mod/src/api.o
+
+# target to build an object file
+mod/src/api.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/api.cpp.o
+.PHONY : mod/src/api.cpp.o
+
+mod/src/api.i: mod/src/api.cpp.i
+.PHONY : mod/src/api.i
+
+# target to preprocess a source file
+mod/src/api.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/api.cpp.i
+.PHONY : mod/src/api.cpp.i
+
+mod/src/api.s: mod/src/api.cpp.s
+.PHONY : mod/src/api.s
+
+# target to generate assembly for a file
+mod/src/api.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/api.cpp.s
+.PHONY : mod/src/api.cpp.s
+
 mod/src/binding.o: mod/src/binding.cpp.o
 .PHONY : mod/src/binding.o
 
@@ -184,6 +208,30 @@ mod/src/binding.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/binding.cpp.s
 .PHONY : mod/src/binding.cpp.s
 
+mod/src/helper.o: mod/src/helper.cpp.o
+.PHONY : mod/src/helper.o
+
+# target to build an object file
+mod/src/helper.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/helper.cpp.o
+.PHONY : mod/src/helper.cpp.o
+
+mod/src/helper.i: mod/src/helper.cpp.i
+.PHONY : mod/src/helper.i
+
+# target to preprocess a source file
+mod/src/helper.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/helper.cpp.i
+.PHONY : mod/src/helper.cpp.i
+
+mod/src/helper.s: mod/src/helper.cpp.s
+.PHONY : mod/src/helper.s
+
+# target to generate assembly for a file
+mod/src/helper.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/helper.cpp.s
+.PHONY : mod/src/helper.cpp.s
+
 mod/src/hook.o: mod/src/hook.cpp.o
 .PHONY : mod/src/hook.o
 
@@ -207,6 +255,30 @@ mod/src/hook.s: mod/src/hook.cpp.s
 mod/src/hook.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/hook.cpp.s
 .PHONY : mod/src/hook.cpp.s
+
+mod/src/json.o: mod/src/json.cpp.o
+.PHONY : mod/src/json.o
+
+# target to build an object file
+mod/src/json.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/json.cpp.o
+.PHONY : mod/src/json.cpp.o
+
+mod/src/json.i: mod/src/json.cpp.i
+.PHONY : mod/src/json.i
+
+# target to preprocess a source file
+mod/src/json.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/json.cpp.i
+.PHONY : mod/src/json.cpp.i
+
+mod/src/json.s: mod/src/json.cpp.s
+.PHONY : mod/src/json.s
+
+# target to generate assembly for a file
+mod/src/json.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/mod/src/json.cpp.s
+.PHONY : mod/src/json.cpp.s
 
 mod/src/mod.o: mod/src/mod.cpp.o
 .PHONY : mod/src/mod.o
@@ -365,12 +437,21 @@ help:
 	@echo "... and64inlinehook/And64InlineHook.o"
 	@echo "... and64inlinehook/And64InlineHook.i"
 	@echo "... and64inlinehook/And64InlineHook.s"
+	@echo "... mod/src/api.o"
+	@echo "... mod/src/api.i"
+	@echo "... mod/src/api.s"
 	@echo "... mod/src/binding.o"
 	@echo "... mod/src/binding.i"
 	@echo "... mod/src/binding.s"
+	@echo "... mod/src/helper.o"
+	@echo "... mod/src/helper.i"
+	@echo "... mod/src/helper.s"
 	@echo "... mod/src/hook.o"
 	@echo "... mod/src/hook.i"
 	@echo "... mod/src/hook.s"
+	@echo "... mod/src/json.o"
+	@echo "... mod/src/json.i"
+	@echo "... mod/src/json.s"
 	@echo "... mod/src/mod.o"
 	@echo "... mod/src/mod.i"
 	@echo "... mod/src/mod.s"

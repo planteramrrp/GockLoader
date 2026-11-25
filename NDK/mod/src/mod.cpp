@@ -11,39 +11,17 @@
 #include <android/log.h>
 
 #include <quickjs.h>
-#include <zip.h>
 
+#include "helper.h"
 #include "binding.h"
 
 #define LOG_TAG "uwu nya"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 
-struct Mod {
-	zip_t* zip;
-	void load(const char* addr){
-		int err = 0;
-		zip = zip_open(addr, 0, &err);
-
-		// handle error
-	}	
-
-	std::string read(const char* addr){
-		std::string content;
-		char buf[4096];
-		zip_int64_t bread = 0;
-
-		zip_file_t* file = zip_fopen(zip, addr, 0);
-		while((bread = zip_fread(file, buf, sizeof(buf))) > 0){
-			content.append(buf, static_cast<size_t>(bread));
-		}			
-
-		zip_fclose(file);
-		return content;
-	}
-} mod;
+std::string mod_path;
 
 static JSModuleDef* loadModule(JSContext* ctx, const char* name, void* opaque){
-	std::string src = mod.read(name);
+	std::string src = helper::read(name);
 	
 	JSValue v = JS_Eval(ctx, src.c_str(), src.length(), name, JS_EVAL_TYPE_MODULE | JS_EVAL_FLAG_COMPILE_ONLY);
 	
@@ -56,26 +34,37 @@ static JSModuleDef* loadModule(JSContext* ctx, const char* name, void* opaque){
 	JS_FreeValue(ctx, v);
 	return m;
 }
-void jsrt(const char* js, std::string file){
+void jsrt(std::string js, std::string file){
 	JSRuntime* rt = JS_NewRuntime();
 	JSContext* ctx = JS_NewContext(rt);
 		
 	JS_SetModuleLoaderFunc(rt, NULL, loadModule, NULL);
 
-	bind(ctx);
+	bind(ctx, mod_path);
 
-	JSValue v = JS_Eval(ctx, js, strlen(js), file.c_str(), JS_EVAL_TYPE_MODULE);
+	JSValue v = JS_Eval(ctx, js.c_str(), js.size(), file.c_str(), JS_EVAL_TYPE_MODULE);
 
 	if(JS_IsException(v)){
 		LOGI("aww scheise something fucky wuckied in the jsrt...");
+		JSValue exc = JS_GetException(ctx);
+		const char* estr_ogen = JS_ToCString(ctx, exc);
+		LOGI(": %s", estr_ogen);
+		JS_FreeCString(ctx, estr_ogen);
+
+		JSValue stack = JS_GetPropertyStr(ctx, exc, "stack");
+		const char* sstr = JS_ToCString(ctx, stack);
+		LOGI("> %s", sstr);
+		JS_FreeCString(ctx, sstr);
+
+		JS_FreeValue(ctx, exc);
 	} else {
 		LOGI("jsrt execution sucesful!! >w< mriumriumriumriumriu~");
 	}
 
 	JS_FreeValue(ctx, v);
 	
-	JS_FreeContext(ctx);
-	JS_FreeRuntime(rt);
+	// JS_FreeContext(ctx);
+	// JS_FreeRuntime(rt);
 }
 
 
@@ -127,12 +116,15 @@ extern "C" {
 		if(cstr == nullptr) return;
 	
 		LOGI("%s", cstr);
-		mod.load(cstr);
+		mod_path = cstr;
 
 		env->ReleaseStringUTFChars(jstr, cstr);
 	}
 	JNIEXPORT void JNICALL Java_com_mod_modmenu_runMod(JNIEnv* env, jclass jc){
-		LOGI("READ: %s\n", mod.read("Modified/1.mod/main.js").c_str());
-		jsrt(mod.read("Modified/1.mod/main.js").c_str(), "Modified/1.mod/main.js");		
+		std::string addr = mod_path + "/Modified/1.mod/main.js";
+		// const char* contents = helper::read(addr).c_str();
+		std::string contents = helper::read(addr);
+		LOGI("READ: %s\n", contents.c_str());
+		jsrt(contents, addr);		
 	}
 }

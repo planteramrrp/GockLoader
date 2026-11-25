@@ -151,10 +151,10 @@ CMakeFiles/mod.dir/mod/src/mod.cpp.o: \
   /home/plantera/Code/opentl/terraria/NDK/quickjs/quickjs.h \
   /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/stdbool.h \
   /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/11.0.5/include/stdbool.h \
-  /home/plantera/Code/opentl/terraria/NDK/libzip-1.12/lib/zip.h \
-  /home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/build/arm64-v8a/zipconf.h \
-  /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/inttypes.h \
-  /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include/inttypes.h \
-  /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/11.0.5/include/inttypes.h \
-  /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/inttypes.h \
-  /home/plantera/Code/opentl/terraria/NDK/mod/include/binding.h
+  /home/plantera/Code/opentl/terraria/NDK/mod/include/helper.h \
+  /home/plantera/Code/opentl/terraria/NDK/mod/include/binding.h \
+  /home/plantera/Code/opentl/terraria/NDK/mod/include/hook.h \
+  /home/plantera/Code/opentl/terraria/NDK/and64inlinehook/And64InlineHook.hpp \
+  /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/vector \
+  /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__bit_reference \
+  /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__split_buffer

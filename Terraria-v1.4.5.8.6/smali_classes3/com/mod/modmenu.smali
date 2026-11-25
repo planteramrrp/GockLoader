@@ -125,24 +125,24 @@
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 32
+    .line 35
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/mod/modmenu;->menuOpen:Z
 
-    .line 35
+    .line 38
     const-string v0, "mod"
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
-    .line 36
+    .line 39
     return-void
 .end method
 
 .method public constructor <init>()V
     .registers 1
 
-    .line 26
+    .line 29
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -151,14 +151,14 @@
 .method public static loadMenu(Landroid/app/Activity;)V
     .registers 2
 
-    .line 71
+    .line 103
     new-instance v0, Lcom/mod/modmenu$1;
 
     invoke-direct {v0, p0}, Lcom/mod/modmenu$1;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 148
+    .line 180
     return-void
 .end method
 

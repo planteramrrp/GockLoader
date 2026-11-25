@@ -5,13 +5,13 @@
 # compile CXX with /home/plantera/androidsdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
 C_DEFINES = -Dmod_EXPORTS
 
-C_INCLUDES = -I/home/plantera/Code/opentl/terraria/NDK/mod/include -I/home/plantera/Code/opentl/terraria/NDK -I/home/plantera/Code/opentl/terraria/NDK/quickjs -I/home/plantera/Code/opentl/terraria/NDK/and64inlinehook -I/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/lib -I/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/build/arm64-v8a
+C_INCLUDES = -I/home/plantera/Code/opentl/terraria/NDK/mod/include -I/home/plantera/Code/opentl/terraria/NDK -I/home/plantera/Code/opentl/terraria/NDK/quickjs -I/home/plantera/Code/opentl/terraria/NDK/and64inlinehook
 
 C_FLAGS = -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fPIC
 
 CXX_DEFINES = -Dmod_EXPORTS
 
-CXX_INCLUDES = -I/home/plantera/Code/opentl/terraria/NDK/mod/include -I/home/plantera/Code/opentl/terraria/NDK -I/home/plantera/Code/opentl/terraria/NDK/quickjs -I/home/plantera/Code/opentl/terraria/NDK/and64inlinehook -I/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/lib -I/home/plantera/Code/opentl/terraria/NDK/libzip-1.12/android/build/arm64-v8a
+CXX_INCLUDES = -I/home/plantera/Code/opentl/terraria/NDK/mod/include -I/home/plantera/Code/opentl/terraria/NDK -I/home/plantera/Code/opentl/terraria/NDK/quickjs -I/home/plantera/Code/opentl/terraria/NDK/and64inlinehook
 
 CXX_FLAGS = -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -std=gnu++17 -fPIC
 

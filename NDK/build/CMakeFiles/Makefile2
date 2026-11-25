@@ -85,12 +85,12 @@ clean: CMakeFiles/mod.dir/clean
 CMakeFiles/mod.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10 "Built target mod"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13 "Built target mod"
 .PHONY : CMakeFiles/mod.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/mod.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles 10
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles 13
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/mod.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles 0
 .PHONY : CMakeFiles/mod.dir/rule
@@ -102,7 +102,7 @@ mod: CMakeFiles/mod.dir/rule
 # codegen rule for target.
 CMakeFiles/mod.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mod.dir/build.make CMakeFiles/mod.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10 "Finished codegen for target mod"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/plantera/Code/opentl/terraria/NDK/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13 "Finished codegen for target mod"
 .PHONY : CMakeFiles/mod.dir/codegen
 
 # clean rule for target.
