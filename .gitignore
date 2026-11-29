@@ -9,3 +9,5 @@ terraria/NDK/dump.cs
 terraria/NDK/install
 terraria/NDK/script.json
 terraria/NDK/stringliteral.json
+build
+tmp
