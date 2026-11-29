@@ -30,6 +30,7 @@ static JSModuleDef* loadModule(JSContext* ctx, const char* name, void* opaque){
 		return NULL;
 	}
 	JSModuleDef* m = (JSModuleDef*)JS_VALUE_GET_PTR(v);
+	meta(ctx, m);
 
 	JS_FreeValue(ctx, v);
 	return m;

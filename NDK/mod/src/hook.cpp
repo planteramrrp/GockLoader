@@ -21,6 +21,7 @@ domain_get_assemblies_t 		domain_get_assemblies 			= nullptr;
 class_from_name_t 				class_from_name 				= nullptr;
 class_from_type_t 				class_from_type 				= nullptr;
 class_get_methods_t 			class_get_methods 				= nullptr;
+class_get_rank_t 				class_get_rank 					= nullptr;
 class_get_method_from_name_t	class_get_method_from_name 		= nullptr;
 runtime_invoke_t 				runtime_invoke 					= nullptr;
 resolve_icall_t 				resolve_icall 					= nullptr;
@@ -33,6 +34,7 @@ gc_disable_t 					gc_disable 						= nullptr;
 gc_enable_t 					gc_enable 						= nullptr;
 assembly_get_image_t			assembly_get_image				= nullptr;
 type_get_name_t					type_get_name					= nullptr;
+type_get_object_t				type_get_object					= nullptr;
 class_get_type_t				class_get_type					= nullptr;
 string_new_t					string_new						= nullptr;
 string_new_utf16_t				string_new_utf16				= nullptr;
@@ -58,6 +60,10 @@ class_enum_basetype_t			class_enum_basetype				= nullptr;
 format_exception_t				format_exception				= nullptr;
 type_is_byref_t					type_is_byref					= nullptr;
 class_value_size_t				class_value_size				= nullptr;
+array_object_header_size_t		array_object_header_size		= nullptr;
+array_length_t					array_length					= nullptr;
+class_get_element_class_t		class_get_element_class			= nullptr;
+array_new_specific_t			array_new_specific				= nullptr;
 
 bool out = true;
 
@@ -83,6 +89,7 @@ bool resolve(){
 	class_from_name 				= (class_from_name_t)				dlsym(handle, "il2cpp_class_from_name");				rStat("class_from_name", class_from_name);
 	class_from_type 				= (class_from_type_t)				dlsym(handle, "il2cpp_class_from_type");				rStat("class_from_type", class_from_type);
 	class_get_methods 				= (class_get_methods_t)				dlsym(handle, "il2cpp_class_get_methods");				rStat("class_get_methods", class_get_methods);
+	class_get_rank 					= (class_get_rank_t)				dlsym(handle, "il2cpp_class_get_rank");					rStat("class_get_rank", class_get_rank);
 	class_get_method_from_name 		= (class_get_method_from_name_t)	dlsym(handle, "il2cpp_class_get_method_from_name");		rStat("class_get_method_from_name", class_get_method_from_name);
 	runtime_invoke 					= (runtime_invoke_t)				dlsym(handle, "il2cpp_runtime_invoke");					rStat("runtime_invoke", runtime_invoke);
 	resolve_icall 					= (resolve_icall_t)					dlsym(handle, "il2cpp_resolve_icall");					rStat("resolve_icall", resolve_icall);
@@ -95,6 +102,7 @@ bool resolve(){
 	gc_enable 						= (gc_enable_t)						dlsym(handle, "il2cpp_gc_enable");						rStat("gc_enable", gc_enable);
 	assembly_get_image				= (assembly_get_image_t)			dlsym(handle, "il2cpp_assembly_get_image");				rStat("assembly_get_image", assembly_get_image);
 	type_get_name					= (type_get_name_t)					dlsym(handle, "il2cpp_type_get_name");					rStat("type_get_name", assembly_get_image);
+	type_get_object					= (type_get_object_t)				dlsym(handle, "il2cpp_type_get_object");				rStat("type_get_object", assembly_get_image);
 	string_new						= (string_new_t)					dlsym(handle, "il2cpp_string_new");						rStat("string_new", string_new);
 	string_new_utf16				= (string_new_utf16_t)				dlsym(handle, "il2cpp_string_new_utf16");				rStat("string_new_utf16", string_new_utf16);
 	object_unbox					= (object_unbox_t)					dlsym(handle, "il2cpp_object_unbox");					rStat("object_unbox",	object_unbox);
@@ -119,7 +127,11 @@ bool resolve(){
 	class_enum_basetype				= (class_enum_basetype_t)			dlsym(handle, "il2cpp_class_enum_basetype");			rStat("class_enum_basetype", class_enum_basetype);
 	format_exception				= (format_exception_t)				dlsym(handle, "il2cpp_format_exception");				rStat("format_exception", format_exception);
 	type_is_byref					= (type_is_byref_t)					dlsym(handle, "il2cpp_type_is_byref");					rStat("type_is_byref", type_is_byref);
-	class_value_size				= (class_value_size_t)			dlsym(handle, "il2cpp_class_value_size");					rStat("class_value_size", class_value_size);
+	class_value_size				= (class_value_size_t)				dlsym(handle, "il2cpp_class_value_size");				rStat("class_value_size", class_value_size);
+	array_object_header_size		= (array_object_header_size_t)		dlsym(handle, "il2cpp_array_object_header_size");		rStat("array_object_header_size", array_object_header_size);
+	array_length					= (array_length_t)					dlsym(handle, "il2cpp_array_length");					rStat("array_length", array_length);
+	class_get_element_class			= (class_get_element_class_t)		dlsym(handle, "il2cpp_class_get_element_class");		rStat("class_get_element_class", class_get_element_class);
+	array_new_specific				= (array_new_specific_t)			dlsym(handle, "il2cpp_array_new_specific");				rStat("array_new_specific", array_new_specific);
 
 	if(out)
 		LOGI("\n-- All functions successfully loaded nyaaaa --\n\n");
@@ -179,9 +191,12 @@ const MethodInfo* function(Class* c, const char* name){
 const MethodInfo* function_signature(Class* c, std::vector<std::string> sig){
 	void* iter = nullptr;
 	const MethodInfo* method;
+
+	int len = sig[1] == "" ? 0 : sig.size() - 1;
+	LOGI("len is %d", len);
 	while((method = class_get_methods(c, &iter)) != nullptr){
 		if(method->name != sig[0]) continue;
-		if(method->parameters_count != sig.size() - 1) continue;
+		if(method->parameters_count != len) continue;
 		for(size_t i = 0; i < method->parameters_count; ++i){
 			const Type* type = method->parameters[i];
 			const char* tname = type_get_name(type);
@@ -196,8 +211,8 @@ const MethodInfo* function_signature(Class* c, std::vector<std::string> sig){
 	LOGI(" * %s failed to resolve awh :c\n", sig[0].c_str());
 	return nullptr;	
 }
-const MethodInfo* get_function(const char* ns, const char* cn, const char* sigstr){
-    Class* c = get_class(ns, cn);
+const MethodInfo* get_function(Class* c, const char* sigstr){
+    // Class* c = get_class(ns, cn);
     if(!c) return nullptr;
 
     LOGI("getting %s ;3", sigstr);

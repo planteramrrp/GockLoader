@@ -197,6 +197,15 @@ namespace Il2Cpp{
 		MonitorData* monitor;
 	};
 	struct Array;
+	struct ArrayInfo {
+		Array* array;
+		Class* klass;
+		uint8_t* base;
+		int32_t len;
+
+		Class* elem;
+		size_t elem_size;
+	};
 	struct String {
 		Object object;
 		int32_t length;
@@ -245,6 +254,7 @@ namespace Il2Cpp{
 	typedef Class*              (*class_from_name_t)            	(const Image* image, const char* namespaze, const char* name);
 	typedef Class*              (*class_from_type_t)            	(const Type* type);
 	typedef MethodInfo*         (*class_get_methods_t)          	(Class* klass, void** iter);
+	typedef int			        (*class_get_rank_t)          		(const Class* klass);
 	typedef MethodInfo*         (*class_get_method_from_name_t) 	(Class* klass, const char* name, int argsCount);
 	typedef Object*             (*runtime_invoke_t)             	(const MethodInfo* method, void* obj, void** params, Exception** exc);
 	typedef void*               (*resolve_icall_t)              	(const char* name);
@@ -284,17 +294,26 @@ namespace Il2Cpp{
 	typedef void				(*format_exception_t)				(const Exception* ex, char* msg, int msg_size);
 	typedef bool 				(*type_is_byref_t)					(const Type* type);
 	typedef int32_t 			(*class_value_size_t)				(Class* klass, uint32_t* align);
+	typedef Object*				(*type_get_object_t)				(const Type * type);
+	typedef uint32_t			(*array_object_header_size_t)		();
+	typedef uint32_t			(*array_length_t)					(Array * array);
+	typedef Class*				(*class_get_element_class_t)		(Class * klass);
+	typedef Array*				(*array_new_specific_t)				(Class * arrayTypeInfo, uintptr_t length);
 
+	extern array_object_header_size_t array_object_header_size;
 	extern format_exception_t format_exception;
 	extern object_get_virtual_method_t object_get_virtual_method;
 	extern object_new_t object_new;
 	extern class_get_type_t class_get_type;
+	extern class_get_rank_t class_get_rank;
 	extern value_box_t value_box;
 	extern domain_get_t domain_get;
 	extern thread_attach_t thread_attach;
 	extern thread_detach_t thread_detach;
 	extern runtime_invoke_t runtime_invoke;
 	extern string_new_t string_new;
+	extern string_new_t string_new;
+	extern array_new_t array_new;
 	extern string_new_utf16_t string_new_utf16;
 	extern object_unbox_t object_unbox;	
 	extern class_get_field_from_name_t class_get_field_from_name;
@@ -319,13 +338,17 @@ namespace Il2Cpp{
 	extern class_enum_basetype_t class_enum_basetype;
 	extern type_is_byref_t type_is_byref;
 	extern class_value_size_t class_value_size;
+	extern type_get_object_t type_get_object;
+	extern array_length_t array_length;
+	extern class_get_element_class_t class_get_element_class;
+	extern array_new_specific_t	array_new_specific;
 	
 
 	void rStat(const char* name, bool s);
 	bool resolve();
 	
 	Class* get_class(const char* ns, const char* cn);
-	const MethodInfo* get_function(const char* ns, const char* cn, const char* sigstr     );
+	const MethodInfo* get_function(Class* c, const char* sigstr     );
 	std::vector<std::string> get_signature(const char* signature);
 	std::string alias(std::string signature);
 	void* class_field(Class* klass, FieldInfo* field);
