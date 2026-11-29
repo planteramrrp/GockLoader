@@ -1,12 +1,11 @@
 *apk
 *.sw*
+*.jks
 terraria/NDK/quickjs/*
 terraria/NDK/clangaddr
 terraria/NDK/and64*
 terraria/NDK/build
 terraria/NDK/dump.cs
-terraria/NDK/build.sh
-terraria/NDK/genkey.sh
 terraria/NDK/install
 terraria/NDK/script.json
 terraria/NDK/stringliteral.json
