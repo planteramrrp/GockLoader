@@ -1,4 +1,5 @@
 *apk
+*.sw*
 terraria/NDK/quickjs/*
 terraria/NDK/clangaddr
 terraria/NDK/and64*
